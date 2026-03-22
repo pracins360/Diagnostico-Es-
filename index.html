@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Digital</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{font-family:Poppins;background:#f0f4f8;margin:0;padding:20px;display:flex;justify-content:center;}
+.container{max-width:500px;width:100%;background:#fff;padding:20px;border-radius:20px;}
+.hidden{display:none;}
+h1{text-align:center;}
+.subtitle{text-align:center;color:#666;font-size:14px;}
+.card{background:#f8f9fa;padding:15px;border-radius:10px;margin-bottom:15px;}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc;}
+.btn{width:100%;padding:14px;border:none;border-radius:10px;font-weight:bold;margin-top:10px;cursor:pointer;}
+.black{background:#222;color:white;}
+.green{background:#2ecc71;color:white;}
+.light{background:#eee;}
+#qrcode{text-align:center;margin:15px;}
+.q{padding:15px;border-radius:10px;margin:10px 0;color:white;display:flex;justify-content:space-between;}
+.q1{background:#1abc9c;}
+.q2{background:#3498db;}
+.q3{background:#9b59b6;}
+.score{font-size:50px;text-align:center;font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="setup">
+<h1>Generador de Enlace</h1>
+<p class="subtitle">Crea tu enlace para promoción digital o en persona</p>
+
+<div class="card">
+<input id="phone" placeholder="Tu WhatsApp (ej: 573001234567)">
+<select id="brand">
+<option value="GDC">GDC Global</option>
+<option value="PracDi">PracDi Local</option>
+</select>
+</div>
+
+<button class="btn black" onclick="gen()">Crear Enlace</button>
+
+<div id="out" class="hidden">
+<div id="qrcode"></div>
+<p id="link"></p>
+<button class="btn light" onclick="copyLink()">Copiar Enlace</button>
+<button class="btn green" onclick="copyPost()">Copiar Mensaje</button>
+</div>
+
+</div>
+
+<div id="diag" class="hidden">
+<h1>Diagnóstico</h1>
+<p class="subtitle">Evalúa tu negocio en 30 segundos</p>
+
+<div class="q q1">
+<span>¿Te encuentran en internet?</span>
+<div>
+<button onclick="q1f(true)">Sí</button>
+<button onclick="q1f(false)">No</button>
+</div>
+</div>
+
+<div class="q q2">
+<span>¿Tus clientes regresan?</span>
+<div>
